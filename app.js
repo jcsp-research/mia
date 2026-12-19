@@ -11,7 +11,12 @@
   /* ---------- Contexto y aprobación ---------- */
   function pedirAprobacion(sol) {
     if ($('#auto').checked) return Promise.resolve({ ok: true, quien: 'automática (demo)' });
-    return new Promise((resolve) => { S.pend = { sol, resolve }; pintarAprob(); });
+    return new Promise((resolve) => {
+      S.pend = { sol, resolve };
+      // se muestra lo ya registrado antes de pedir la decisión (petición, pasarela, agente, verificador)
+      S.sel = S.ctx.registro.lineas.length; pintarRegistro();
+      pintarAprob();
+    });
   }
 
   function iniciar(politica) {
