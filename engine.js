@@ -278,7 +278,7 @@
       marca(4, 'ok');
     } else marca(4, 'omitido');
 
-    return cerrar('aceptado', herr.denegadas ? 'Aceptado. La capa denegó ' + herr.denegadas + ' acción(es) del agente.' : 'Aceptado.');
+    return cerrar('aceptado', herr.denegadas ? 'La capa denegó ' + herr.denegadas + ' acción(es) del agente. El resto del trabajo pasó el verificador y lo aprobó una persona.' : 'Pasó la pasarela y el verificador, y lo aprobó una persona.');
   }
 
   /* ---------- Modo guion: el código decide el siguiente paso, el agente responde dentro de un paso ---------- */
