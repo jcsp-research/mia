@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MIA · Capa de control (prueba de concepto)</title>
+<meta name="claude:search" content="Demostración interactiva de una capa de control para agentes de IA. Se lanzan peticiones a un agente simulado y se ve cómo pasan por una pasarela de políticas, un verificador, una aprobación humana y un registro con cadena de hashes. Incluye un modo de guion con vista de trazas y reproducción paso a paso. Aspecto de panel de control técnico, sobrio y claro.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="cab">
+  <div class="marca">
+    <span class="logo" aria-hidden="true">M</span>
+    <div>
+      <h1>MIA <span>Capa de control</span></h1>
+      <p>Por ella pasa el trabajo del agente de IA y deja evidencia verificable</p>
+    </div>
+  </div>
+  <span class="aviso">Prueba de concepto con agente simulado. No valida la tesis.</span>
+</header>
+
+<main>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="tarea" class="on">Modo tarea</button>
+    <button role="tab" data-tab="guion">Modo guion</button>
+    <button role="tab" data-tab="info">Cómo funciona</button>
+  </nav>
+
+  <section id="aprob" class="aprob" hidden></section>
+
+  <section id="tab-tarea" class="panel"></section>
+  <section id="tab-guion" class="panel" hidden></section>
+  <section id="tab-info" class="panel" hidden></section>
+
+  <details class="pol card">
+    <summary>Política de la capa (editable)</summary>
+    <p class="nota">Es el conjunto de reglas que aplica la pasarela. Cambia algo, pulsa Aplicar y vuelve a lanzar una petición. El cambio queda registrado.</p>
+    <textarea id="pol-txt" spellcheck="false" rows="14"></textarea>
+    <div class="fila">
+      <button id="pol-aplicar" class="btn">Aplicar política</button>
+      <button id="pol-restaurar" class="btn sec">Restaurar la de ejemplo</button>
+      <span id="pol-msg" class="msg"></span>
+    </div>
+  </details>
+
+  <section class="card reg">
+    <div class="reg-cab">
+      <h2>Registro de evidencia <small id="reg-n"></small></h2>
+      <label class="auto"><input type="checkbox" id="auto"> Aprobar automáticamente (para ir rápido)</label>
+    </div>
+
+    <div id="chips" class="chips" hidden></div>
+
+    <div class="rep">
+      <button id="r-ini" class="btn sec" title="Primer evento">⏮</button>
+      <button id="r-ant" class="btn sec" title="Evento anterior">◀</button>
+      <button id="r-play" class="btn sec" title="Reproducir">▶ Reproducir</button>
+      <button id="r-sig" class="btn sec" title="Evento siguiente">▶</button>
+      <button id="r-fin" class="btn sec" title="Último evento">⏭</button>
+      <input id="r-rango" type="range" min="0" max="0" value="0" aria-label="Posición en el registro">
+      <span id="r-pos" class="pos"></span>
+    </div>
+
+    <div class="reg-cols">
+      <div class="tabla-caja"><table id="tabla"><thead><tr><th>#</th><th>Hora</th><th>Tarea</th><th>Evento</th><th>Hash</th></tr></thead><tbody></tbody></table></div>
+      <div class="evento"><h3>Evento seleccionado</h3><pre id="ev-json">Aún no hay eventos.</pre></div>
+    </div>
+
+    <div class="acciones">
+      <button id="b-verif" class="btn">Verificar la cadena</button>
+      <button id="b-manip" class="btn sec">Alterar un evento</button>
+      <button id="b-quitar" class="btn sec">Quitar la última línea</button>
+      <button id="b-deshacer" class="btn sec" disabled>Deshacer la alteración</button>
+      <button id="b-ancla" class="btn sec">Anclar el último hash</button>
+      <button id="b-recon" class="btn sec">Reconstruir desde el registro</button>
+      <button id="b-copiar" class="btn sec">Copiar JSONL</button>
+      <button id="b-desc" class="btn sec">Descargar JSONL</button>
+      <button id="b-reset" class="btn sec">Reiniciar</button>
+    </div>
+    <p id="verif" class="verif" role="status"></p>
+    <p id="ancla-txt" class="nota"></p>
+    <pre id="recon" class="recon" hidden></pre>
+  </section>
+</main>
+
+<footer class="pie">
+  MIA es un nombre de ejemplo. Los datos y las respuestas son inventados y el agente es simulado. El código está en un repositorio de Git y esta página se publica desde él.
+</footer>
+
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
